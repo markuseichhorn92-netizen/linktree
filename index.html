@@ -10,14 +10,14 @@
 <meta property="og:type" content="website" />
 <meta property="og:title" content="Fit-Inn Trier · Fitnessstudio seit 1996" />
 <meta property="og:description" content="Gerätetraining mit Betreuung und Stoffwechsel-Coaching in Trier. Probetraining buchen, anrufen oder Route planen." />
+<meta property="og:image" content="https://linktree.fit-inn-trier.de/hero.jpg" />
 <meta name="twitter:card" content="summary_large_image" />
 <link rel="icon" href="logo.png" />
 
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="preload" href="archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
 
 <style>
+@font-face{font-family:"Archivo";font-style:normal;font-weight:400 800;font-display:swap;src:url(archivo-latin.woff2) format("woff2");}
 :root{
   --teal:#0a4958;
   --teal-2:#073440;
@@ -33,7 +33,8 @@
   --closed:#a4452c;
   --focus:#E08C53;
   --radius:18px;
-  --maxw:520px;
+  --maxw:540px;
+  --ease:cubic-bezier(.23,1,.32,1);
 }
 @media (prefers-color-scheme:dark){
   :root{
@@ -60,7 +61,7 @@ a{color:inherit;}
 .skip{position:absolute;left:12px;top:-60px;background:var(--apricot);color:var(--apricot-ink);padding:10px 14px;border-radius:10px;font-weight:700;z-index:10;}
 .skip:focus{top:12px;}
 
-.wrap{max-width:var(--maxw);margin:0 auto;padding:0 18px calc(40px + env(safe-area-inset-bottom));}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 18px calc(96px + env(safe-area-inset-bottom));}
 
 /* ── Kopf ── */
 .top{position:relative;margin:0 -18px;color:#fff;background:var(--teal);overflow:hidden;
@@ -70,8 +71,8 @@ a{color:inherit;}
 .top > *{position:relative;z-index:1;}
 .logo{width:84px;height:84px;border-radius:50%;background:#fff;padding:5px;margin:0 auto 14px;
   box-shadow:0 8px 24px -8px rgba(0,0,0,.45);display:block;}
-h1{font-size:clamp(27px,8vw,34px);font-weight:800;letter-spacing:-.8px;line-height:1.05;}
-.tag{margin-top:8px;font-size:15px;font-weight:500;color:#d6eaef;}
+h1{text-wrap:balance;font-size:clamp(27px,8vw,34px);font-weight:800;letter-spacing:-.8px;line-height:1.05;}
+.tag{margin-top:8px;font-size:15px;font-weight:500;color:#e3f1f4;text-wrap:balance;}
 
 /* ── Status ── */
 .status{margin-top:16px;display:inline-flex;align-items:center;gap:9px;background:rgba(255,255,255,.14);
@@ -83,11 +84,13 @@ h1{font-size:clamp(27px,8vw,34px);font-weight:800;letter-spacing:-.8px;line-heig
 /* ── Haupt-Aktion ── */
 .cta{display:flex;align-items:center;gap:14px;text-decoration:none;margin-top:20px;
   background:var(--apricot);color:var(--apricot-ink);border-radius:var(--radius);padding:18px 18px;
-  box-shadow:0 14px 30px -14px rgba(224,140,83,.9);transition:transform .15s ease;}
-.cta:active{transform:scale(.98);}
+  box-shadow:0 14px 30px -14px rgba(224,140,83,.9);transition:transform .16s var(--ease),box-shadow .16s var(--ease);}
+.cta:active{transform:scale(.97);}
+@media (hover:hover){.cta:hover{box-shadow:0 18px 34px -14px rgba(224,140,83,.95);}.cta:hover .go{transform:translateX(3px);}}
+.cta .go{transition:transform .2s var(--ease);}
 .cta .ic{width:46px;height:46px;border-radius:13px;background:rgba(42,20,5,.12);display:grid;place-items:center;flex:none;}
 .cta .ic svg{width:26px;height:26px;}
-.cta b{display:block;font-size:18px;font-weight:800;letter-spacing:-.2px;line-height:1.2;}
+.cta b{display:block;text-wrap:balance;font-size:18px;font-weight:800;letter-spacing:-.2px;line-height:1.2;}
 .cta small{display:block;margin-top:2px;font-size:13.5px;font-weight:600;opacity:.82;}
 .cta .go{margin-left:auto;width:22px;height:22px;flex:none;}
 
@@ -95,8 +98,8 @@ h1{font-size:clamp(27px,8vw,34px);font-weight:800;letter-spacing:-.8px;line-heig
 .quick{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px;}
 .q{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;text-decoration:none;
   background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:15px 6px 13px;
-  font-weight:700;font-size:14.5px;min-height:84px;transition:transform .15s ease,border-color .15s ease;}
-.q:hover{border-color:var(--apricot);}
+  font-weight:700;font-size:14.5px;min-height:84px;transition:transform .16s var(--ease),border-color .16s var(--ease);}
+@media (hover:hover){.q:hover{border-color:var(--apricot);}}
 .q:active{transform:scale(.97);}
 .q svg{width:26px;height:26px;color:var(--teal);}
 @media (prefers-color-scheme:dark){.q svg{color:#8fd1e0;}}
@@ -106,6 +109,8 @@ details.hours{margin-top:12px;background:var(--card);border:1px solid var(--line
 details.hours summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:14px 16px;font-weight:700;font-size:15px;border-radius:var(--radius);}
 details.hours summary::-webkit-details-marker{display:none;}
 details.hours summary svg{width:20px;height:20px;color:var(--teal);flex:none;}
+details.hours summary .sumtxt{display:block;line-height:1.25;}
+details.hours summary .sumtxt small{display:block;margin-top:2px;font-size:13.5px;font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums;}
 details.hours summary .chev{margin-left:auto;width:18px;height:18px;transition:transform .2s ease;color:var(--muted);}
 details.hours[open] summary .chev{transform:rotate(180deg);}
 @media (prefers-color-scheme:dark){details.hours summary svg:first-child{color:#8fd1e0;}}
@@ -114,7 +119,7 @@ details.hours[open] summary .chev{transform:rotate(180deg);}
 .hours td{text-align:right;padding:7px 0;font-weight:600;font-variant-numeric:tabular-nums;}
 .hours tr+tr{border-top:1px solid var(--line);}
 .hours tr.today th,.hours tr.today td{color:var(--accent-text);}
-.hours .note{margin:6px 16px 14px;font-size:12.5px;color:var(--muted);}
+.hours .note{margin:6px 16px 14px;font-size:13px;color:var(--muted);}
 .addr{display:flex;gap:8px;margin:0 16px 14px;font-size:13.5px;color:var(--muted);}
 
 /* ── Linkliste ── */
@@ -122,14 +127,14 @@ details.hours[open] summary .chev{transform:rotate(180deg);}
 .links{display:flex;flex-direction:column;gap:10px;list-style:none;}
 .link{display:flex;align-items:center;gap:14px;text-decoration:none;background:var(--card);
   border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;min-height:64px;
-  transition:transform .15s ease,border-color .15s ease;}
-.link:hover{border-color:var(--apricot);}
-.link:active{transform:scale(.985);}
+  transition:transform .16s var(--ease),border-color .16s var(--ease);}
+@media (hover:hover){.link:hover{border-color:var(--apricot);}}
+.link:active{transform:scale(.98);}
 .link .ic{width:42px;height:42px;border-radius:12px;background:rgba(10,73,88,.08);display:grid;place-items:center;flex:none;}
 .link .ic svg{width:22px;height:22px;color:var(--teal);}
 @media (prefers-color-scheme:dark){.link .ic{background:rgba(255,255,255,.07);}.link .ic svg{color:#8fd1e0;}}
 .link b{display:block;font-size:16px;font-weight:700;letter-spacing:-.1px;}
-.link small{display:block;font-size:13px;color:var(--muted);font-weight:500;}
+.link small{display:block;font-size:13.5px;color:var(--muted);font-weight:500;}
 .link .arr{margin-left:auto;width:18px;height:18px;color:var(--muted);flex:none;}
 
 /* ── Fakten ── */
@@ -141,7 +146,9 @@ details.hours[open] summary .chev{transform:rotate(180deg);}
 .socials{display:flex;justify-content:center;gap:10px;margin-top:24px;flex-wrap:wrap;}
 .soc{display:inline-flex;align-items:center;gap:9px;text-decoration:none;background:var(--card);
   border:1px solid var(--line);border-radius:100px;padding:11px 18px;font-weight:700;font-size:14.5px;min-height:46px;}
-.soc:hover{border-color:var(--apricot);}
+.soc{transition:transform .16s var(--ease),border-color .16s var(--ease);}
+@media (hover:hover){.soc:hover{border-color:var(--apricot);}}
+.soc:active{transform:scale(.97);}
 .soc svg{width:20px;height:20px;}
 
 footer{text-align:center;margin-top:26px;color:var(--muted);font-size:13px;}
@@ -149,11 +156,11 @@ footer a{color:var(--muted);padding:8px 6px;display:inline-block;}
 footer .copy{margin-top:2px;opacity:.85;}
 
 @media (min-width:700px){
-  body{background:var(--bg);}
+  body{background:radial-gradient(900px 420px at 50% -80px,rgba(10,73,88,.10),transparent 70%),var(--bg);}
   .wrap{padding-top:28px;}
   .top{margin:0;border-radius:28px;}
 }
-@media (prefers-reduced-motion:reduce){*{transition:none!important;}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;}.cta:active,.q:active,.link:active,.soc:active{transform:none;}}
 </style>
 </head>
 <body>
@@ -193,7 +200,7 @@ footer .copy{margin-top:2px;opacity:.85;}
   <details class="hours" id="hours">
     <summary>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      Öffnungszeiten &amp; Adresse
+      <span class="sumtxt">Öffnungszeiten &amp; Adresse<small id="todayHours">Heute ansehen</small></span>
       <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </summary>
     <table>
@@ -213,7 +220,7 @@ footer .copy{margin-top:2px;opacity:.85;}
     </a></li>
     <li><a class="link" href="https://angebot.fit-inn-trier.de/app" target="_blank" rel="noopener" data-track="apps">
       <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2" stroke-linecap="round"/></svg></span>
-      <span><b>Apps laden</b><small>Fit-Inn-App &amp; Technogym-App für iPhone &amp; Android</small></span>
+      <span><b>Apps laden</b><small>Fit-Inn- &amp; Technogym-App für iPhone &amp; Android</small></span>
       <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </a></li>
     <li><a class="link" href="https://fit-inn-trier.de" target="_blank" rel="noopener" data-track="website">
@@ -236,7 +243,7 @@ footer .copy{margin-top:2px;opacity:.85;}
   <!-- Fakten (alle belegt) -->
   <ul class="facts" aria-label="Das ist Fit-Inn">
     <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke-linecap="round" stroke-linejoin="round"/></svg>30 Jahre familiengeführt – seit 1996</li>
-    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke-linecap="round" stroke-linejoin="round"/></svg>4,8 ★ bei Google – über 250 Bewertungen</li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke-linecap="round" stroke-linejoin="round"/></svg>4,8 ★ bei Google – über 180 Bewertungen</li>
     <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Gerätetraining mit persönlicher Betreuung</li>
     <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Neumitgliedschaft ab 18 Jahren</li>
   </ul>
@@ -311,7 +318,12 @@ function renderStatus(){
   }
 }
 
+function renderToday(wd){
+  const el=document.getElementById("todayHours");
+  el.textContent="Heute "+HOURS[wd].map(s=>fmt(s[0])+"–"+fmt(s[1])).join(" · ")+" Uhr";
+}
 renderTable(berlinNow().wd);
+renderToday(berlinNow().wd);
 renderStatus();
 setInterval(renderStatus,60000);
 document.getElementById("year").textContent = new Date().getFullYear();
