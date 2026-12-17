@@ -104,6 +104,14 @@ h1{text-wrap:balance;font-size:clamp(27px,8vw,34px);font-weight:800;letter-spaci
 .q svg{width:26px;height:26px;color:var(--teal);}
 @media (prefers-color-scheme:dark){.q svg{color:#8fd1e0;}}
 
+.q.wa{grid-column:1/-1;flex-direction:row;gap:12px;background:#0F7A40;border-color:#0F7A40;color:#fff;min-height:64px;padding:12px 16px;text-align:left;justify-content:flex-start;}
+.q.wa svg{color:#fff;width:28px;height:28px;flex:none;}
+.q.wa span{display:block;line-height:1.25;font-size:16px;}
+.q.wa small{display:block;font-size:13.5px;font-weight:600;font-variant-numeric:tabular-nums;}
+.q.wa:focus-visible{outline:3px solid var(--focus);outline-offset:3px;}
+@media (hover:hover){.q.wa:hover{background:#0b6a37;border-color:#0b6a37;}}
+@media (prefers-color-scheme:dark){.q.wa svg{color:#fff;}.q.wa{border-color:rgba(255,255,255,.18);}}
+
 /* ── Öffnungszeiten ── */
 details.hours{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);}
 details.hours summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:14px 16px;font-weight:700;font-size:15px;border-radius:var(--radius);}
@@ -193,6 +201,10 @@ footer .copy{margin-top:2px;opacity:.85;}
     <a class="q" href="https://share.google/XXbpND2zvy5KVzfIi" target="_blank" rel="noopener" data-track="maps">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s7-6 7-12a7 7 0 10-14 0c0 6 7 12 7 12z" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.5"/></svg>
       Route
+    </a>
+    <a class="q wa" href="https://wa.me/17756184723?text=Hallo%20Fit-Inn" target="_blank" rel="noopener" data-track="whatsapp" aria-label="Per WhatsApp schreiben: +1 775 618 4723">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 00-8.5 14.95L2 22l5.2-1.36A9.9 9.9 0 1012.04 2zm0 1.8a8.1 8.1 0 11-4.2 15.02l-.3-.18-3.08.8.82-3-.2-.31A8.1 8.1 0 0112.04 3.8zM8.6 7.4c-.2 0-.5.07-.76.35-.26.28-1 .98-1 2.4s1.03 2.78 1.17 2.97c.14.2 2 3.2 4.92 4.36 2.43.96 2.92.77 3.45.72.53-.05 1.7-.7 1.94-1.37.24-.68.24-1.26.17-1.38-.07-.12-.26-.2-.55-.33-.29-.14-1.7-.84-1.96-.94-.27-.1-.46-.14-.65.14-.19.29-.74.94-.9 1.13-.17.2-.34.22-.63.08-.29-.15-1.22-.45-2.32-1.43-.86-.77-1.44-1.7-1.6-1.99-.17-.29-.02-.45.13-.59.13-.13.29-.34.43-.5.14-.17.19-.29.29-.48.1-.2.05-.36-.02-.5-.07-.15-.65-1.6-.9-2.18-.23-.56-.47-.48-.65-.49h-.55z"/></svg>
+      <span>Schreib Lena auf WhatsApp<small>+1 775 618 4723 · Antwort von Lena (KI), bei Bedarf übernimmt das Team</small></span>
     </a>
   </nav>
 
