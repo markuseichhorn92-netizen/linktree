@@ -170,6 +170,8 @@ footer .copy{margin-top:2px;opacity:.85;}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;}.cta:active,.q:active,.link:active,.soc:active{transform:none;}}
 </style>
+<!-- A-0451: Besucher-Messung (Umami, cookielos, gleiche Domain über /_m/) -->
+<script defer src="/_m/m.js" data-website-id="14ff5c16-bf6c-4328-a2e8-c32c49a830c2"></script>
 </head>
 <body>
 <a class="skip" href="#links">Zu den Links springen</a>
@@ -339,6 +341,17 @@ renderToday(berlinNow().wd);
 renderStatus();
 setInterval(renderStatus,60000);
 document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+<script>
+/* A-0451: jeder Link-Knopf meldet „Link“ mit kurzem Ziel-Namen (data-track). Die automatische
+   Erkennung (WhatsApp/Telefon/Shop/Probetraining …) in /_m/m.js läuft zusätzlich. Keine persönlichen Daten. */
+document.addEventListener("click", function(ev){
+  try{
+    const a = ev.target && ev.target.closest && ev.target.closest("[data-track]");
+    if(!a || typeof window.fiMess !== "function") return;
+    window.fiMess("Link", { ziel: String(a.getAttribute("data-track")||"").slice(0,40) });
+  }catch(e){}
+}, true);
 </script>
 <!-- A-0394: Lena-Website-Chat (Messenger-Look) ersetzt den Magicline-Chat-Launcher. Rückweg: git revert des A-0394-Commits. -->
 <script src="https://angebot.fit-inn-trier.de/lena-chat/lena-chat.js" data-projekt="website" async></script>
